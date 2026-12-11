@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>National Student Technology Programme</title>
+<style>
+:root{--blue:#174ea6;--navy:#102b54;--light:#f3f7fd;--ink:#17243a}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:var(--ink)}
+header{background:white;border-bottom:1px solid #e4eaf3;position:sticky;top:0;z-index:2}
+.nav{max-width:1050px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;color:var(--navy);font-size:15px;max-width:230px;line-height:1.3}
+.actions{display:flex;gap:8px;align-items:center}
+button{border:0;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer}
+.lang{background:#eaf1ff;color:var(--blue)}.menu{background:#f0f3f8;color:var(--navy);font-size:18px}
+.hero{background:linear-gradient(125deg,#12366b,#2465bd);color:white;padding:46px 20px}
+.wrap{max-width:950px;margin:auto}.hero h1{font-size:clamp(27px,5vw,42px);margin:0 0 12px;line-height:1.15}
+.hero p{max-width:680px;line-height:1.6;color:#e7efff}
+.notice{margin:20px 0 0;background:#fff5dc;color:#684b00;padding:13px 15px;border-radius:10px;font-size:13px;line-height:1.5}
+main{max-width:950px;margin:26px auto;padding:0 16px 40px}
+.card{background:white;border:1px solid #e4eaf3;border-radius:16px;padding:22px;box-shadow:0 5px 20px #15345b0c}
+h2{margin:0 0 8px;color:var(--navy)}.sub{color:#63718a;font-size:14px;line-height:1.5;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+label{display:block;font-size:13px;font-weight:700;margin:0 0 7px}
+input,select{width:100%;padding:12px;border:1px solid #ccd6e4;border-radius:9px;background:white;font-size:15px;color:var(--ink)}
+.field{margin-bottom:4px}
+.full{grid-column:1/-1}
+.disclaimer{font-size:12px;color:#65728a;line-height:1.55;margin-top:18px}
+.preview{background:#f0f5ff;padding:14px;border-radius:10px;color:#29456f;font-size:13px;line-height:1.5;margin-top:16px}
+footer{text-align:center;color:#68768d;font-size:12px;padding:22px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.hero{padding:35px 18px}.card{padding:17px}.brand{font-size:13px;max-width:190px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<div class="brand">NATIONAL STUDENT<br>TECHNOLOGY PROGRAMME</div>
+<div class="actions"><button class="lang" id="langBtn" onclick="toggleLang()">हिन्दी</button><button class="menu" aria-label="Menu">⋮</button></div>
+</div></header>
+<section class="hero"><div class="wrap">
+<h1 data-en="Student Information Portal" data-hi="छात्र सूचना पोर्टल">Student Information Portal</h1>
+<p data-en="A bilingual demonstration page for student programme information and registration design." data-hi="छात्र कार्यक्रम की जानकारी और पंजीकरण डिज़ाइन के लिए एक द्विभाषी प्रदर्शन पृष्ठ।">A bilingual demonstration page for student programme information and registration design.</p>
+<div class="notice" data-en="Important: This is an independent demonstration prototype. It is not an official Government of India website or a verified government scheme. Do not submit real personal information or make payments here." data-hi="महत्वपूर्ण: यह एक स्वतंत्र डेमो वेबसाइट है। यह भारत सरकार की आधिकारिक वेबसाइट या सत्यापित सरकारी योजना नहीं है। यहाँ वास्तविक निजी जानकारी न दें और कोई भुगतान न करें।">Important: This is an independent demonstration prototype. It is not an official Government of India website or a verified government scheme. Do not submit real personal information or make payments here.</div>
+</div></section>
+<main><section class="card">
+<h2 data-en="Student Registration — Preview" data-hi="छात्र पंजीकरण — डेमो">Student Registration — Preview</h2>
+<p class="sub" data-en="This form is for layout preview only. It does not save or transmit any information." data-hi="यह फ़ॉर्म केवल डिज़ाइन देखने के लिए है। यह कोई जानकारी सेव या भेजता नहीं है।">This form is for layout preview only. It does not save or transmit any information.</p>
+<form onsubmit="event.preventDefault(); alert(document.documentElement.lang==='hi'?'यह केवल डेमो है। कोई जानकारी जमा नहीं हुई।':'Demo only. No information was submitted.');">
+<div class="grid">
+<div class="field"><label data-en="Student full name" data-hi="छात्र का पूरा नाम">Student full name</label><input required placeholder="Full name" data-ph-en="Full name" data-ph-hi="पूरा नाम"></div>
+<div class="field"><label data-en="Mobile number (10 digits)" data-hi="मोबाइल नंबर (10 अंक)">Mobile number (10 digits)</label><input required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit number"></div>
+<div class="field"><label data-en="Email address" data-hi="ईमेल पता">Email address</label><input type="email" placeholder="name@example.com"></div>
+<div class="field"><label data-en="Date of birth" data-hi="जन्म तिथि">Date of birth</label><input type="date"></div>
+<div class="field"><label data-en="Parent / Guardian name" data-hi="माता-पिता / अभिभावक का नाम">Parent / Guardian name</label><input placeholder="Parent / Guardian name"></div>
+<div class="field"><label data-en="Current education" data-hi="वर्तमान शिक्षा">Current education</label><select><option>Select education</option><option>School</option><option>College</option><option>ITI / Diploma</option><option>Other</option></select></div>
+<div class="field"><label data-en="State / UT" data-hi="राज्य / केंद्र शासित प्रदेश">State / UT</label><select><option>Select state / UT</option><option>Assam</option><option>Manipur</option><option>Meghalaya</option><option>Other</option></select></div>
+<div class="field"><label data-en="PIN code" data-hi="पिन कोड">PIN code</label><input inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="6-digit PIN"></div>
+<div class="field full"><label data-en="Address" data-hi="पता">Address</label><input placeholder="House / street / locality / district"></div>
+</div>
+<div class="preview" data-en="Demo preview only: OTP, identity verification, payment, agreement acceptance and order tracking are not connected." data-hi="केवल डेमो: OTP, पहचान सत्यापन, भुगतान, सहमति और ऑर्डर ट्रैकिंग की सुविधा जुड़ी हुई नहीं है।">Demo preview only: OTP, identity verification, payment, agreement acceptance and order tracking are not connected.</div>
+<p class="disclaimer" data-en="A live service must clearly identify its actual operator, publish a genuine privacy notice, obtain valid consent, and use verified payment and support systems. Government affiliation must not be claimed without formal authorization." data-hi="लाइव सेवा में वास्तविक संचालक की पहचान, सही गोपनीयता सूचना, वैध सहमति और सत्यापित भुगतान व सहायता प्रणाली होनी चाहिए। औपचारिक अनुमति के बिना सरकारी संबद्धता का दावा न करें।">A live service must clearly identify its actual operator, publish a genuine privacy notice, obtain valid consent, and use verified payment and support systems. Government affiliation must not be claimed without formal authorization.</p>
+<button type="submit" style="background:#174ea6;color:white;margin-top:8px" data-en="Preview form" data-hi="फ़ॉर्म देखें">Preview form</button>
+</form></section></main>
+<footer>National Student Technology Programme · Demonstration prototype</footer>
+<script>
+let hi=false;
+function toggleLang(){
+ hi=!hi;document.documentElement.lang=hi?'hi':'en';
+ document.querySelectorAll('[data-en]').forEach(el=>el.textContent=hi?el.dataset.hi:el.dataset.en);
+ document.querySelectorAll('[data-ph-en]').forEach(el=>el.placeholder=hi?el.dataset.phHi:el.dataset.phEn);
+ document.getElementById('langBtn').textContent=hi?'English':'हिन्दी';
+}
+</script>
+</body></html>
